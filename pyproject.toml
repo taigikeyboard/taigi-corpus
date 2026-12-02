@@ -12,7 +12,7 @@ dependencies = [
     "lxml==6.1.0",
     "pandas==3.0.3",
     "openpyxl==3.1.5",
-    "pypdf==6.11.0",
+    "pypdf==6.21.4",
     "odfpy==1.4.1",
 ]
 
