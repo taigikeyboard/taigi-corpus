@@ -29,6 +29,7 @@ taigi-corpus/
 │       ├── source.yaml    # Source-level metadata (license, URL, ...)
 │       ├── ingest.py      # Yields normalized Document records
 │       └── raw/           # Cached raw downloads (tracked)
+├── tests/                 # pytest unit tests
 └── data/                  # Build outputs
     └── normalized/        # data/normalized/{source_id}.jsonl
 ```
@@ -135,6 +136,7 @@ follows this shape (see `corpus/schema.py` for the authoritative definition):
 uv sync                    # install dependencies
 make help                  # list configured source IDs
 make build-<id>            # fetch latest + process one source (always live)
+uv run pytest              # unit tests (tests/)
 ```
 
 **One action per source, one source per command.** There is no
