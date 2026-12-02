@@ -16,6 +16,7 @@ taigi-corpus/
 ├── corpus/                # Generic pipeline (format-agnostic)
 │   ├── schema.py          # Pydantic models: Document, SourceMetadata, ...
 │   ├── normalize.py       # Unicode NFC, whitespace, newline collapsing
+│   ├── tps.py             # 方音符號 (吳守禮式) → Tâi-lô
 │   ├── pipeline.py        # Source loader + JSONL writer
 │   ├── manifest.py        # data/normalized/manifest.json
 │   ├── export.py          # filtered training JSONL

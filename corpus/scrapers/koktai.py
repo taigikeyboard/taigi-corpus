@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 
 from corpus.scrapers.github_tarball import iter_tarball_files, save_scrape, tarball_url
+from corpus.tps import ZHUYIN
 
 logger = logging.getLogger(__name__)
 
@@ -31,10 +32,9 @@ _SECTION_LABELS = {"u 國語", "u 台"}
 # Upstream writes "None" where a sense has no part-of-speech label.
 _NO_POS = "None"
 # Upstream draws ㄧ as 丨 (U+4E28) for display, also in zhuyin typed outside <rt>.
-_ZHUYIN = "\u3105-\u312f\u31a0-\u31bf"
-_ZHUYIN_I = re.compile(rf"(?<=[{_ZHUYIN}˙])丨|丨(?=[{_ZHUYIN}ˊˋ˪˫ˇ˙])")
+_ZHUYIN_I = re.compile(rf"(?<=[{ZHUYIN}˙])丨|丨(?=[{ZHUYIN}ˊˋ˪˫ˇ˙])")
 # A bracket holding bopomofo is a reading; others are part-of-speech tags like [動].
-_READING = re.compile(rf"\[[^\]]*[{_ZHUYIN}][^\]]*\]")
+_READING = re.compile(rf"\[[^\]]*[{ZHUYIN}][^\]]*\]")
 
 
 def _reading(raw: str) -> str:
