@@ -1,22 +1,22 @@
 {
   "manifest_schema_version": 1,
   "totals": {
-    "source_count": 22,
-    "doc_count": 363398,
-    "char_count": 63562759,
-    "size_bytes": 496932359,
+    "source_count": 23,
+    "doc_count": 364587,
+    "char_count": 65162943,
+    "size_bytes": 506591014,
     "docs_by_genre": {
       "dictionary": 334383,
       "news": 5825,
       "terminology": 3366,
-      "prose": 19003,
+      "prose": 20192,
       "example_sentence": 821
     },
     "docs_by_license_category": {
       "non_commercial": 190994,
       "permissive": 25312,
       "share_alike": 98483,
-      "unknown": 19003,
+      "unknown": 20192,
       "no_derivatives": 29606
     }
   },
@@ -417,6 +417,30 @@
       "parallel_zh_pct": 0.0,
       "size_bytes": 24940421,
       "file_sha256": "sha256:91d958a2cdfa12e4def4f39d167c73f239f216486c58adfc7f75d3ba6b16cd4d"
+    },
+    {
+      "source_id": "pakhelke_bible",
+      "source_name": "巴克禮臺語聖經 (新約 1916 / 舊約 1933)",
+      "source_url": "https://github.com/Taiwanese-Corpus/Pakhelke-1916_Taiwanese-Bible",
+      "genre": "prose",
+      "license": "unknown",
+      "license_category": "unknown",
+      "license_restrictions": [
+        "unknown"
+      ],
+      "license_notes": "Upstream GitHub repo has no LICENSE file and states terms only for the audio. Thomas Barclay's POJ translation (NT revision 1916, OT 1933; Barclay died 1935) is out of copyright. The Han-Lo edition is the one read on 信望愛 (taigi.fhl.net); its converter and terms are not stated. Verify before redistribution or commercial use.",
+      "file_name": "pakhelke_bible.jsonl",
+      "scripts": {
+        "hanlo": 1189
+      },
+      "doc_count": 1189,
+      "char_count": 1600184,
+      "parallel_poj_count": 1189,
+      "parallel_poj_pct": 100.0,
+      "parallel_zh_count": 0,
+      "parallel_zh_pct": 0.0,
+      "size_bytes": 9658655,
+      "file_sha256": "sha256:92a3049158a51bd14a1eff98fc919060d8de588a6351a10ba1f05a0c65abc734"
     },
     {
       "source_id": "pts_taigitv",

@@ -1,0 +1,11 @@
+source_id: pakhelke_bible
+source_name: "巴克禮臺語聖經 (新約 1916 / 舊約 1933)"
+source_url: "https://github.com/Taiwanese-Corpus/Pakhelke-1916_Taiwanese-Bible"
+license: "unknown"
+license_notes: "Upstream GitHub repo has no LICENSE file and states terms only for the audio. Thomas Barclay's POJ translation (NT revision 1916, OT 1933; Barclay died 1935) is out of copyright. The Han-Lo edition is the one read on 信望愛 (taigi.fhl.net); its converter and terms are not stated. Verify before redistribution or commercial use."
+copyright_holder: "巴克禮 Thomas Barclay (POJ translation, public domain); Han-Lo edition: converter not stated (distributed via 信望愛 taigi.fhl.net)"
+contact: ""
+language: "nan-Hant-TW"
+default_script: "hanlo"
+genre: "prose"
+description: "The complete 巴克禮 (Barclay) Taiwanese Bible, 66 books / 1,189 chapters / 31,103 verse lines, Han-Lo text with verse-aligned diacritic POJ. Its New Testament overlaps the 1916 translation in source taigi_bible_nt (a different Han-Lo revision). Religious register, period vocabulary. `make build-pakhelke_bible` re-fetches in full."
