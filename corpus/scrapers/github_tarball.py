@@ -1,6 +1,6 @@
 """Shared fetch + cache helpers for sources published as files inside a GitHub repo.
 
-Several frozen Taiwanese-Corpus repos ship many small files and no combined
+Several Taiwanese-Corpus and g0v repos ship many small files and no combined
 download, so the scraper streams the repo tarball and keeps only the members
 it needs. The result is cached as one `scrape-<timestamp>.json` per source.
 """

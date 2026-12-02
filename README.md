@@ -1,11 +1,11 @@
 # Taigi Corpus
 
 Taiwanese (台語) corpus pipeline for language-model training. Ingests
-heterogeneous sources (HTML / ODS / CSV / JSON / TAR) into normalized
+heterogeneous sources (HTML / ODS / CSV / JSON / TAR / Pug) into normalized
 JSONL with full per-document metadata (source, license, copyright,
 URL, language, script, provenance).
 
-**352,398 documents** across 18 sources.
+**399,085 documents** across 24 sources.
 Snapshot of `data/normalized/` is versioned in this repo.
 [`data/normalized/manifest.json`](data/normalized/manifest.json) is the
 machine-readable catalog (genre, license class, counts, sha per source) —
@@ -41,6 +41,7 @@ upstream and replaces the raw cache; only the latest snapshot is kept.
 | chhoetaigi_taijit    | 1932 台日大辭典 (台譯版)       | CSV    | 69,515      | CC-BY-NC-SA-3.0-TW  |
 | chhoetaigi_maryknoll | 1976 Maryknoll 台英辭典        | CSV    | 55,903      | CC-BY-NC-SA-3.0-TW  |
 | chhoetaigi_embree    | 1973 Embree 台英辭典           | CSV    | 36,734      | CC-BY-NC-SA-3.0-TW  |
+| koktai               | 2000 吳守禮國臺對照活用辭典     | Pug    | 34,498      | CC-BY-SA-3.0-TW     |
 | moe_kautian          | 教育部臺灣台語常用詞辭典         | ODS    | 29,606      | CC-BY-ND-3.0-TW     |
 | chhoetaigi_kam       | 1913 甘字典                    | CSV    | 24,367      | CC-BY-NC-SA-3.0-TW  |
 | chhoetaigi_itaigi    | 2016+ iTaigi 華台對照典         | CSV    | 19,775      | CC0-1.0             |
@@ -60,7 +61,7 @@ upstream and replaces the raw cache; only the latest snapshot is kept.
 | sinpak_900leku       | 新北市 900例句                  | JSON   | 821         | MIT                 |
 | taigi_bible_nt       | 新約臺語聖經三譯本              | TAR    | 780         | unknown             |
 | kok4hau7             | 國校仔課本 (國小台語課本)        | TAR    | 367         | unknown             |
-| **TOTAL**            |                               |        | **364,587** |                     |
+| **TOTAL**            |                               |        | **399,085** |                     |
 
 Genre and license class per source live in
 [`data/normalized/manifest.json`](data/normalized/manifest.json), not this table.
@@ -121,7 +122,7 @@ usable = [s["file_name"] for s in manifest["sources"]
 # stream usable files; each line is one Document (text + metadata + provenance)
 ```
 
-**Caveat for trainers**: the training-permissive subset (~121k docs) is almost
+**Caveat for trainers**: the training-permissive subset (~158k docs) is almost
 entirely **dictionary** entries; the running **prose** (nmtl_dadwt, khinhoan_pojbh,
 ungian_guliau_supin, tsbp, kok4hau7 — the best LM-pretraining material) is all
 `license: unknown`. Resolve rights with the upstream holders before training on
@@ -147,6 +148,7 @@ largest file (`chhoetaigi_taihoa`, ~82 MB) is under GitHub's 100 MB hard limit;
 - `nmtl_dadwt` — pre-built `nmtl.json` from [Taiwanese-Corpus/nmtl_2006_dadwt](https://github.com/Taiwanese-Corpus/nmtl_2006_dadwt) (NMTL)
 - `khinhoan_pojbh` — pre-built `pojbh.json` from [Taiwanese-Corpus/Khin-hoan_2010_pojbh](https://github.com/Taiwanese-Corpus/Khin-hoan_2010_pojbh) (NTNU 白話字文獻館)
 - `kok4hau7` — repo `master.tar.gz` from [Taiwanese-Corpus/kok4hau7-kho3pun2](https://github.com/Taiwanese-Corpus/kok4hau7-kho3pun2); `JSON格式資料/**/*.json` extracted in memory
+- `koktai` — `pug/NN.pug` from the live [g0v/koktai](https://github.com/g0v/koktai) `main` tarball; ruby reduced to inline `字[讀音]`
 - `pakhelke_bible` — repo `master.tar.gz` from [Taiwanese-Corpus/Pakhelke-1916_Taiwanese-Bible](https://github.com/Taiwanese-Corpus/Pakhelke-1916_Taiwanese-Bible); `pklhl.txt` + `pklcl.txt` joined on verse key
 - `sinpak_900leku` — pre-built `minnan900.json` from [Taiwanese-Corpus/Sin1pak8tshi7_2015_900-le7ku3](https://github.com/Taiwanese-Corpus/Sin1pak8tshi7_2015_900-le7ku3)
 
