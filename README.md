@@ -55,11 +55,12 @@ upstream and replaces the raw cache; only the latest snapshot is kept.
 | pts_taigitv          | 公視台語台 新詞辭典             | JSON   | 2,157       | CC-BY-4.0           |
 | chhoetaigi_sitbut    | 1928 台灣植物名彙               | CSV    | 1,722       | CC-BY-SA-4.0        |
 | kanggesu             | 台語工藝詞庫                    | JSON   | 1,209       | CC-BY-NC            |
+| pakhelke_bible       | 巴克禮臺語聖經 (全本)            | TAR    | 1,189       | unknown             |
 | tgb_tongsin          | TGB通訊                         | TAR    | 1,015       | unknown             |
 | sinpak_900leku       | 新北市 900例句                  | JSON   | 821         | MIT                 |
 | taigi_bible_nt       | 新約臺語聖經三譯本              | TAR    | 780         | unknown             |
 | kok4hau7             | 國校仔課本 (國小台語課本)        | TAR    | 367         | unknown             |
-| **TOTAL**            |                               |        | **363,398** |                     |
+| **TOTAL**            |                               |        | **364,587** |                     |
 
 Genre and license class per source live in
 [`data/normalized/manifest.json`](data/normalized/manifest.json), not this table.
@@ -146,6 +147,7 @@ largest file (`chhoetaigi_taihoa`, ~82 MB) is under GitHub's 100 MB hard limit;
 - `nmtl_dadwt` — pre-built `nmtl.json` from [Taiwanese-Corpus/nmtl_2006_dadwt](https://github.com/Taiwanese-Corpus/nmtl_2006_dadwt) (NMTL)
 - `khinhoan_pojbh` — pre-built `pojbh.json` from [Taiwanese-Corpus/Khin-hoan_2010_pojbh](https://github.com/Taiwanese-Corpus/Khin-hoan_2010_pojbh) (NTNU 白話字文獻館)
 - `kok4hau7` — repo `master.tar.gz` from [Taiwanese-Corpus/kok4hau7-kho3pun2](https://github.com/Taiwanese-Corpus/kok4hau7-kho3pun2); `JSON格式資料/**/*.json` extracted in memory
+- `pakhelke_bible` — repo `master.tar.gz` from [Taiwanese-Corpus/Pakhelke-1916_Taiwanese-Bible](https://github.com/Taiwanese-Corpus/Pakhelke-1916_Taiwanese-Bible); `pklhl.txt` + `pklcl.txt` joined on verse key
 - `sinpak_900leku` — pre-built `minnan900.json` from [Taiwanese-Corpus/Sin1pak8tshi7_2015_900-le7ku3](https://github.com/Taiwanese-Corpus/Sin1pak8tshi7_2015_900-le7ku3)
 
 ## Parallel data
@@ -162,6 +164,7 @@ metadata field.
 | kipsupin_2009       | Han / Han-Lo ↔ POJ-numerical        | paragraph   |  59,558 | `metadata.parallel_poj` |
 | nmtl_dadwt          | Han-Lo ↔ POJ-numerical              | paragraph   |  64,281 | `metadata.parallel_poj` |
 | khinhoan_pojbh      | Han-Lo ↔ POJ-diacritic              | paragraph   |  37,984 | `metadata.parallel_poj` |
+| pakhelke_bible      | Han-Lo ↔ POJ-diacritic              | verse       |  31,079 | `metadata.parallel_poj` |
 | taigi_bible_nt      | Han-Lo ↔ POJ-diacritic              | verse       |  23,822 | `metadata.parallel_poj` |
 | tgb_tongsin         | Han-Lo ↔ Mandarin (not aligned)     | article     |   1,015 | `metadata.parallel_zh`  |
 | ungian_guliau_supin | Han-Lo + POJ-numerical (not aligned) | —           |     —   | (separate `subset:HL` / `subset:POJ` docs) |
