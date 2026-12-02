@@ -148,7 +148,7 @@ largest file (`chhoetaigi_taihoa`, ~82 MB) is under GitHub's 100 MB hard limit;
 - `nmtl_dadwt` — pre-built `nmtl.json` from [Taiwanese-Corpus/nmtl_2006_dadwt](https://github.com/Taiwanese-Corpus/nmtl_2006_dadwt) (NMTL)
 - `khinhoan_pojbh` — pre-built `pojbh.json` from [Taiwanese-Corpus/Khin-hoan_2010_pojbh](https://github.com/Taiwanese-Corpus/Khin-hoan_2010_pojbh) (NTNU 白話字文獻館)
 - `kok4hau7` — repo `master.tar.gz` from [Taiwanese-Corpus/kok4hau7-kho3pun2](https://github.com/Taiwanese-Corpus/kok4hau7-kho3pun2); `JSON格式資料/**/*.json` extracted in memory
-- `koktai` — `pug/NN.pug` from the live [g0v/koktai](https://github.com/g0v/koktai) `main` tarball; ruby reduced to inline `字[讀音]`
+- `koktai` — `pug/NN.pug` from the live [g0v/koktai](https://github.com/g0v/koktai) `main` tarball; ruby reduced to inline `字[讀音]`, sense readings converted from 方音符號 to Tâi-lô (`corpus/tps.py`)
 - `pakhelke_bible` — repo `master.tar.gz` from [Taiwanese-Corpus/Pakhelke-1916_Taiwanese-Bible](https://github.com/Taiwanese-Corpus/Pakhelke-1916_Taiwanese-Bible); `pklhl.txt` + `pklcl.txt` joined on verse key
 - `sinpak_900leku` — pre-built `minnan900.json` from [Taiwanese-Corpus/Sin1pak8tshi7_2015_900-le7ku3](https://github.com/Taiwanese-Corpus/Sin1pak8tshi7_2015_900-le7ku3)
 

@@ -8,20 +8,44 @@ converted files are maintained as g0v/koktai.
 - `text` line 1 = the Mandarin headword; then one line per sense, numbered `1.`, `2.`, ...
   with the part of speech (`[動]`, `[名]`, ...), the Mandarin gloss and examples, and
   the Taiwanese renderings, in upstream order
-- Readings stay inline after each character as `字[讀音]`, in 方音符號 (吳守禮改良式),
-  e.g. `兩[ㄋㆭ˫]人[ㄌㄤˊ]`. Alternatives are slash-separated (`[ㄗㄨㆤ˪/ㄗㄜ˪]`);
-  the 8th tone is the combining dot U+0307; neutral tone is `˙`. A reading with no
-  base character appears as a bare `[讀音]`.
-- Most bracketed readings are Taiwanese, but not all: the headword's own reading
-  (line 1) is Mandarin zhuyin, and Mandarin examples sometimes carry Mandarin zhuyin
-  too (`～[ㄅㄚˊ]號[ㄏㄠˋ]`).
-- `tags`: `dictionary`, `script:tps`, `reading:inline-bracket`, `volume:<01-26>`
+- Readings stay inline after each character as `字[讀音]`. On sense lines they are
+  Tâi-lô with tone diacritics, e.g. `兩[nn̄g]人[lâng]`; alternatives are
+  slash-separated (`[tsuè/tsò]`) and tone-sandhi arrows are kept (`[kóng→kong]`). A
+  reading with no base character appears as a bare `[讀音]`.
+- The headword line (line 1) keeps its Mandarin reading in zhuyin (`八[ㄅㄚ]`).
+- `tags`: `dictionary`, `script:tl`, `reading:inline-bracket`, `volume:<01-26>`
 - `id`: `koktai:<volume>/<ordinal within volume, 5 digits>`. Headwords repeat, so
   the headword is not the key; ids are positional and shift if upstream edits a volume.
 
-To get plain text, strip only brackets that contain bopomofo
-(`\[[^\]]*[ㄅ-ㄯㆠ-ㆿ][^\]]*\]`): a plain `\[[^\]]*\]` also removes
-part-of-speech tags such as `[動]`.
+To get plain text, strip only readings: Tâi-lô brackets
+(`\[(?:--)?[a-zà-ɏḀ-ỿ̀-̍]+(?:[/→](?:--)?[a-zà-ɏḀ-ỿ̀-̍]+)*\]`)
+and bracket readings that stayed in 方音符號 (`\[[^\]]*[ㄅ-ㄯㆠ-ㆿ][^\]]*\]`). A plain
+`\[[^\]]*\]` also removes part-of-speech tags such as `[動]`. Only one non-reading
+bracket matches the Tâi-lô pattern (`[b]`); the other Latin brackets upstream
+(`[Nylon]`, `[Tc]`, `[liεŋ̩ 33]`, ...) do not.
+
+## 方音符號 → Tâi-lô
+
+`corpus/tps.py` converts 吳守禮's variant: ㄜ = o, ㆦ = oo, ㆳ = inn, ㄧㆤㆶ = ik,
+the combining dot U+0307 over a stop final = 8th tone. Wu's light-syllable `˙`
+becomes the Tâi-lô `--` prefix as written (`丌[--e]`, `仔[--a]`), not rewritten to
+the usual spellings `ê` / `á`. Dialect rhymes are likewise kept as written, not
+normalised: `ioo` (`[niôo]`, 77), `om` (51), `ir` / `irn` / `irt` (29).
+
+A bracket converts only if every alternative is a legal Taiwanese syllable (the
+initial, a whitelisted Tâi-lô rhyme, and a tone that fits it); otherwise the whole
+bracket stays in 方音符號. Of 563,069 sense-line readings, 552,504 convert and
+10,565 stay. The ones that stay are mostly Mandarin zhuyin (ˇ, ㄓㄔㄕㄖ, ㄛㄝㄟㄡ,
+bare ㄥ, ㄨㄥ, bare ㄗㄘㄙ), plus a few hundred Taiwanese ones: several syllables
+written without a separator (`[ㄋㄧㄚ˫ㄋㄧㄚ˫]`), 〓 inside a reading, `˙ㄗ`.
+
+Known leak: sense lines mix Mandarin and Taiwanese freely, and there is no reliable
+marker of which is which. Mandarin zhuyin written only with symbols shared with
+方音符號 parses as Taiwanese and is converted too, e.g. `～[pâ]號[háu]` (Mandarin
+八號), `[--to]` (Mandarin 的). This is an estimated ~1.3% of sense readings (about
+7k), extrapolated from the 42% of headword (Mandarin) readings that parse as
+Taiwanese. `uang` is accepted for 風[huang]; about 70 Mandarin `ㄨㄤ` readings
+leak through it.
 
 ## Conversion from upstream
 
@@ -47,7 +71,8 @@ part-of-speech tags such as `[動]`.
 - About 50 sense lines repeat upstream's own sense number (`2. 2[動狀]…`).
 - A handful of unbalanced brackets and one literal `[]` come from upstream.
 
-Readings are not converted to Tâi-lô in this source.
+The raw scrape (`raw/scrape-*.json`) keeps every reading in 方音符號; the
+conversion happens in `ingest.py`.
 
 ## Upstream
 

@@ -3,8 +3,8 @@
   "totals": {
     "source_count": 24,
     "doc_count": 399085,
-    "char_count": 70989950,
-    "size_bytes": 565692091,
+    "char_count": 71143789,
+    "size_bytes": 562823084,
     "docs_by_genre": {
       "dictionary": 368881,
       "news": 5825,
@@ -386,13 +386,13 @@
         "han": 34498
       },
       "doc_count": 34498,
-      "char_count": 5827007,
+      "char_count": 5980846,
       "parallel_poj_count": 0,
       "parallel_poj_pct": 0.0,
       "parallel_zh_count": 0,
       "parallel_zh_pct": 0.0,
-      "size_bytes": 59101077,
-      "file_sha256": "sha256:6f86477010ff7a005cef8f32dd7c73145dd177de9994e6bd142b128f92d3cd82"
+      "size_bytes": 56232070,
+      "file_sha256": "sha256:d8726061265913bf61061ce3362c347b4a2bcdd5ffa0c8f3d7ff4241e0485622"
     },
     {
       "source_id": "moe_kautian",
