@@ -1,12 +1,12 @@
 {
   "manifest_schema_version": 1,
   "totals": {
-    "source_count": 23,
-    "doc_count": 364587,
-    "char_count": 65162943,
-    "size_bytes": 506591014,
+    "source_count": 24,
+    "doc_count": 399085,
+    "char_count": 70989950,
+    "size_bytes": 565692091,
     "docs_by_genre": {
-      "dictionary": 334383,
+      "dictionary": 368881,
       "news": 5825,
       "terminology": 3366,
       "prose": 20192,
@@ -15,7 +15,7 @@
     "docs_by_license_category": {
       "non_commercial": 190994,
       "permissive": 25312,
-      "share_alike": 98483,
+      "share_alike": 132981,
       "unknown": 20192,
       "no_derivatives": 29606
     }
@@ -368,6 +368,31 @@
       "parallel_zh_pct": 0.0,
       "size_bytes": 639421,
       "file_sha256": "sha256:261c4b6a4e41e3129fa7cb0ca88558735ac67304301df2e6ee6fd5ef30f232ec"
+    },
+    {
+      "source_id": "koktai",
+      "source_name": "吳守禮《國臺對照活用辭典》 (g0v/koktai)",
+      "source_url": "https://github.com/g0v/koktai",
+      "genre": "dictionary",
+      "license": "CC-BY-SA-3.0-TW",
+      "license_category": "share_alike",
+      "license_restrictions": [
+        "share_alike",
+        "attribution"
+      ],
+      "license_notes": "Upstream README 著作權 (verbatim): 「本辭典電子原始檔由吳守禮家族授權中華民國維基媒體協會，以創用CC 姓名標示-相同方式分享 3.0 台灣 授權條款釋出。除原始資料外，此檔案庫內轉換格式、重新編排的編輯著作權等衍生著作物授權皆為創用CC 姓名標示-相同方式分享 3.0 台灣。」 https://creativecommons.org/licenses/by-sa/3.0/tw/",
+      "file_name": "koktai.jsonl",
+      "scripts": {
+        "han": 34498
+      },
+      "doc_count": 34498,
+      "char_count": 5827007,
+      "parallel_poj_count": 0,
+      "parallel_poj_pct": 0.0,
+      "parallel_zh_count": 0,
+      "parallel_zh_pct": 0.0,
+      "size_bytes": 59101077,
+      "file_sha256": "sha256:6f86477010ff7a005cef8f32dd7c73145dd177de9994e6bd142b128f92d3cd82"
     },
     {
       "source_id": "moe_kautian",
